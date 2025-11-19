@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>The Battle Cats API</title>
+
+  <style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-image: url("https://static.wikitide.net/battlecatswiki/1/14/Bg000.png"); /* change this */
+    background-size: cover;       /* covers entire screen */
+    background-repeat: no-repeat; 
+    background-position: center;  /* centers the image */
+    background-attachment: fixed; /* optional: stays fixed when scrolling */
+    font-family: Arial, sans-serif;
+
+    text-align: center; /* NEW: Centers text */
+  }
+</style>
+</head>
+<body>
+
+  
+
+<h1>The Battle Cats API Generator</h1>
+
+<table style="overflow:hidden;clear:both;height:460px;width:1120px;border:2px solid white;border-radius:15px;padding:0px 10px;background:#21312c;background-image:-webkit-linear-gradient(top,#21312c 0%,#4a6963 100%);background-image:linear-gradient(to bottom,#21312c 0%,#4a6963 100%);background-repeat:no-repeat;background-position:0 0;background-size:auto auto;margin:2px auto;box-shadow:1px 1px 2px #000;">
+<tbody><tr>
+<td style="padding-left:100px;margin-top:5px;color:white;font-size:20px;line-height:30px;text-align:center;">
+  <div class="catbox_text_container">
+    <div id="itemname" style="margin-top:5px;color:white;font-size:40px;line-height:50px;"></div>
+    <div id="itemform" ></div>
+    <div id="itemdesc" ></div>
+    <br>
+    <div id="itemhealth" ></div>
+    <div id="itemdamage" ></div>
+    <div id="itemrange" ></div>
+    <div id="itemspeed" ></div>
+    <br>
+    <div id="itemabilities" ></div>
+  </div>
+</td>
+<td class="hidden" style="position:relative;bottom:-15px;"><span class="mw-valign-bottom" typeof="mw:File"><span><img id="displayimg" decoding="async" loading="lazy" width="240" height="202" class="mw-file-element ls-is-cached lazyloaded" data-image-name="TankNotice.png" data-image-key="TankNotice.png" data-relevant="0" ></span></span>
+</td></tr></tbody></table>
+
+<script>
+  const API_URL = "http://127.0.0.1:8000/api/cats";
+
+  // 1. Traemos todos los elementos de la API
+  fetch(API_URL)
+    .then(response => response.json())
+    .then(data => {
+      // 2. Elegimos uno al azar
+      const randomIndex = Math.floor(Math.random() * data.count);
+      const randomItem = data.results[randomIndex];
+
+      // 3. Lo mostramos en la página
+      document.getElementById("itemname").textContent = randomItem.name ?? JSON.stringify(randomItem);
+      document.getElementById("itemform").textContent = '(' + (randomItem.form ?? JSON.stringify(randomItem)) + ')';
+      document.getElementById("itemdesc").textContent = '"' + (randomItem.description ?? JSON.stringify(randomItem)) + '"';
+      document.getElementById("itemhealth").textContent = 'Health: ' + (randomItem.health ?? JSON.stringify(randomItem)) + '';
+      document.getElementById("itemdamage").textContent = 'Damage: ' + (randomItem.damage ?? JSON.stringify(randomItem)) + '';
+      document.getElementById("itemrange").textContent = 'Range: ' + (randomItem.standingrange ?? JSON.stringify(randomItem)) + '';
+      document.getElementById("itemspeed").textContent = 'Speed: ' + (randomItem.speed ?? JSON.stringify(randomItem)) + '';
+      document.getElementById("itemabilities").textContent = '' + (randomItem.abilities ?? JSON.stringify(randomItem)) + '';
+      document.getElementById("displayimg").src = randomItem.imagelink ?? JSON.stringify(randomItem);
+    })
+    .catch(error => console.log("Error:", error));
+</script>
+
+</body>
+</html>
